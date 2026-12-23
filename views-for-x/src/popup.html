@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Views for X</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <img
+          class="logo"
+          src="../icons/icon.svg"
+          alt="Views for X icon"
+          width="36"
+          height="36"
+        />
+        <div class="header-text">
+          <div class="title-row">
+            <h1 class="title">Views for X</h1>
+            <span class="badge">Unofficial</span>
+          </div>
+          <p class="subtitle">Bring post view counts back before Grok.</p>
+        </div>
+      </header>
+
+      <section class="card" aria-label="Display settings">
+        <label class="switch-row" for="toggle-enabled">
+          <span class="switch-copy">
+            <span class="switch-label">Show view counts</span>
+            <span class="switch-helper">Adds the view count before the Grok button on posts.</span>
+          </span>
+          <span class="switch-control">
+            <input
+              id="toggle-enabled"
+              type="checkbox"
+              role="switch"
+              class="switch-input"
+              checked
+            />
+            <span class="switch-track" aria-hidden="true">
+              <span class="switch-thumb"></span>
+            </span>
+          </span>
+        </label>
+      </section>
+
+      <section class="card" aria-label="Capture settings">
+        <label class="switch-row" for="toggle-passive">
+          <span class="switch-copy">
+            <span class="switch-label">Passive capture</span>
+            <span class="switch-helper" id="passive-helper">Reads view counts X already loads in your browser. No extra requests.</span>
+          </span>
+          <span class="switch-control">
+            <input
+              id="toggle-passive"
+              type="checkbox"
+              role="switch"
+              class="switch-input"
+              checked
+            />
+            <span class="switch-track" aria-hidden="true">
+              <span class="switch-thumb"></span>
+            </span>
+          </span>
+        </label>
+      </section>
+
+      <section class="card stats-card" aria-label="Status">
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-label">Visible now</span>
+            <span class="stat-value" id="stat-visible">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Cached posts</span>
+            <span class="stat-value" id="stat-cached">—</span>
+          </div>
+        </div>
+        <p class="status-note" id="status-note" hidden>Open x.com to see status.</p>
+        <div class="actions">
+          <button type="button" class="text-button" id="clear-cache">
+            Clear cached counts
+          </button>
+          <span class="action-feedback" id="clear-feedback" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <svg
+          class="footer-icon"
+          viewBox="0 0 24 24"
+          width="14"
+          height="14"
+          aria-hidden="true"
+          fill="none"
+        >
+          <path
+            d="M12 3L5 6v5.5c0 4.3 3 8.1 7 9.5 4-1.4 7-5.2 7-9.5V6l-7-3z"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M9.5 12.2l1.8 1.8 3.4-3.6"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <p class="footer-text">
+          Runs only on x.com and twitter.com. No servers, no analytics, no extra X requests.
+          <span class="version" id="version">v1.0.0</span>
+        </p>
+      </footer>
+    </main>
+    <script src="lib.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
