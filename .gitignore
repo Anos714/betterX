@@ -1,0 +1,14 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary media renders
+launch-assets/_*.png
+launch-assets/_*.wav
+__pycache__/
+*.pyc
+
+# Logs
+*.log
